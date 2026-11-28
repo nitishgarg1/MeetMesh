@@ -20,13 +20,12 @@ const io = new Server(server, {
 });
 
 io.on("connection", (socket) => {
-    console.log("New user connected");
+    console.log("New user connected:", socket.id);
     roomHandler(socket);
     socket.on("disconnect", () => {
-        console.log("User disconnected");
-    })
-})
-
+      console.log("User disconnected:", socket.id);
+    });
+  });
 server.listen(PORT, () => {
     console.log(`Server is up at port ${PORT}`);
 });

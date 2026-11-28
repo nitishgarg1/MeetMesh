@@ -6,7 +6,7 @@ import UserFeedPlayer from "../components/UserFeedPlayer.jsx";
 const Room= () => {
 
     const { id } = useParams();
-    const { socket,user,stream } = useContext(SocketContext);
+    const { socket,user,stream,peers } = useContext(SocketContext);
 
     useEffect(() => {
         // emitting this event so that either creator of room or joinee in the room 
@@ -20,9 +20,20 @@ const Room= () => {
 
     return(
         <div>
-            room : {id}
-            <UserFeedPlayer stream={stream} />
+        room : {id}
+        <br />
+        Your own user feed
+        <UserFeedPlayer stream={stream} />
+
+        <div>
+            Other Users feed
+            {Object.keys(peers).map((peerId) => (
+                <>
+                    <UserFeedPlayer key={peerId} stream={peers[peerId].stream} />
+                </>
+            ))}
         </div>
+    </div>
     )
 }
 
