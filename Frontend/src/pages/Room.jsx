@@ -1,11 +1,12 @@
 import { useContext, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { SocketContext } from "../Context/SocketContext";
+import UserFeedPlayer from "../components/UserFeedPlayer.jsx";
 
 const Room= () => {
 
     const { id } = useParams();
-    const { socket,user } = useContext(SocketContext);
+    const { socket,user,stream } = useContext(SocketContext);
 
     useEffect(() => {
         // emitting this event so that either creator of room or joinee in the room 
@@ -20,6 +21,7 @@ const Room= () => {
     return(
         <div>
             room : {id}
+            <UserFeedPlayer stream={stream} />
         </div>
     )
 }

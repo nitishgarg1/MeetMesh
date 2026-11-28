@@ -19,17 +19,20 @@ export const SocketProvider= ({ children }) => {
 
     const navigate = useNavigate(); // will help to programatically handle navigation
     const [user, setUser] = useState(); // new peer user
+    const [stream, setStream] = useState();
 
-    const fetchParticipantList = ({roomId, participants}) => {
-        console.log("Fetched room participants");
-        console.log(roomId, participants);
-    }
+   
+    const fetchUserFeed = async () => {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true});
+        setStream(stream);
+    } 
     useEffect(() => {
 
         const userId = UUIDv4();
         const newPeer = new Peer(userId);
 
         setUser(newPeer);
+        fetchUserFeed();
         const enterRoom = ({ roomId}) => {
             navigate(`/room/${roomId}`); 
         }
@@ -44,7 +47,7 @@ export const SocketProvider= ({ children }) => {
     }, []);
 
     return (
-        <SocketContext.Provider value={{ socket,user }}>
+        <SocketContext.Provider value={{ socket,user,stream }}>
             {children}
         </SocketContext.Provider>
     );        
