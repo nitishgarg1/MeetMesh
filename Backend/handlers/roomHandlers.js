@@ -3,6 +3,17 @@ import { v4 as UUIDv4 } from "uuid";
 // roomId -> Set of peerIds
 const rooms = new Map();
 
+// top of roomHandlers.js
+const scheduleCleanup = (roomId) => {
+    setTimeout(() => {
+      const room = rooms.get(roomId);
+      if (room && room.size === 0) {
+        rooms.delete(roomId);
+        console.log("Room deleted:", roomId);
+      }
+    }, 30_000);
+  };
+
 const roomHandler = (socket) => {
   // Track which room/peer this socket belongs to, so we can clean up on disconnect
   let currentRoomId = null;
@@ -11,6 +22,7 @@ const roomHandler = (socket) => {
   const createRoom = () => {
     const roomId = UUIDv4();
     rooms.set(roomId, new Set());
+    scheduleCleanup(roomId);
     socket.emit("room-created", { roomId });
     console.log("Room created:", roomId);
   };
@@ -54,6 +66,7 @@ const roomHandler = (socket) => {
       socket.to(currentRoomId).emit("user-disconnected", { peerId: currentPeerId });
 
       if (room.size === 0) {
+        if (room.size === 0) scheduleCleanup(currentRoomId);
         rooms.delete(currentRoomId);
         console.log("Room deleted:", currentRoomId);
       }
