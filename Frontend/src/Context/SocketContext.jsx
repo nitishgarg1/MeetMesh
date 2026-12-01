@@ -16,11 +16,11 @@ export const SocketProvider = ({ children }) => {
   useEffect(() => {
     let active = true;
     const newPeer = new Peer(UUIDv4(), {
-      host: "localhost",
-      port: 9000,
+      host: import.meta.env.VITE_PEER_HOST ?? "localhost",
+      port: Number(import.meta.env.VITE_PEER_PORT ?? 9000),
       path: "/myapp",
+      secure: import.meta.env.VITE_PEER_SECURE === "true",
     });
-
     newPeer.on("open", () => {
       if (active) setPeer(newPeer);
     });
