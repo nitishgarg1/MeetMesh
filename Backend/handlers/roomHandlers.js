@@ -11,7 +11,7 @@ const scheduleCleanup = (roomId) => {
         rooms.delete(roomId);
         console.log("Room deleted:", roomId);
       }
-    }, 30_000);
+    }, 60_000);
   };
 
 const roomHandler = (socket) => {

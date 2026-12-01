@@ -62,7 +62,7 @@ export const SocketProvider = ({ children }) => {
     const enterRoom = ({ roomId }) => navigate(`/room/${roomId}`);
     socket.on("room-created", enterRoom);
     return () => socket.off("room-created", enterRoom);
-  }, [navigate]);
+  }, []);
 
   return (
     <SocketContext.Provider value={{ socket, peer, stream, mediaError }}>
